@@ -22,10 +22,10 @@ jobs:
     steps:
 
       - name: Checkout Repo Content
-        uses: actions/checkout@v2 # checkout the repository content to github runner
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0 # checkout the repository content to github runner
 
       - name: Setup Node
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@7c12f8017d5436eb855f1ed4399f037a36fbd9e8 # v2.5.2
         with:
           node-version: '14'
           
@@ -73,7 +73,7 @@ jobs:
       
       - name: Fetch Changed Files
         id: files
-        uses: jitterbit/get-changed-files@v1
+        uses: jitterbit/get-changed-files@b17fbb00bdc0c0f63fcf166580804b4d2cdc2a42 # v1
         with:
           format: 'json'
     
@@ -81,7 +81,7 @@ jobs:
         run: printf '%s,' '${{ steps.files.outputs.added_modified }}' > .github/wf.json
       
       - name: Setup Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@e9aba2c848f5ebd159c070c61ea2c4e2b122355e # v2.3.4
         with:
           python-version: '3.7.7'
           
@@ -94,7 +94,7 @@ jobs:
         run: python .github/analyzer_render_template.py $GITHUB_WORKSPACE $GITHUB_SHA
       
       - name: Create Issue
-        uses: JasonEtco/create-an-issue@v2
+        uses: JasonEtco/create-an-issue@1b14a70e4d8dc185e5cc76d3bec9eab20257b2c5 # v2.9.2
         id: create-issue
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -104,7 +104,7 @@ jobs:
           # assignees:  # edit this field to change the assignees to the issue, you can remove this if the issue need not be assigned when created
       
       - name: Close Issue If No Failures
-        uses: peter-evans/close-issue@v1
+        uses: peter-evans/close-issue@a700eac5bf2a1c7a8cb6da0c13f93ed96fd53dbe # v1.0.3
         with:
           issue-number: ${{ steps.create-issue.outputs.number }}
           comment: Auto-closing issue because no failures or warnings detected
